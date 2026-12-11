@@ -1,0 +1,115 @@
+
+# ==========================================
+# AIR HUMID PRO - GITIGNORE
+# ==========================================
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials.json
+secrets.json
+service-account.json
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyo
+*.pyd
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Python packaging
+build/
+dist/
+*.egg-info/
+.eggs/
+wheels/
+pip-wheel-metadata/
+
+# Testing and coverage
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+.nox/
+.hypothesis/
+test-results/
+coverage.xml
+
+# IDE files
+.idea/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+*.swp
+*.swo
+*~
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Databases
+*.db
+*.sqlite
+*.sqlite3
+*.db-journal
+
+# Logs
+*.log
+logs/
+log/
+
+# Generated reports and exports
+data/exports/*
+!data/exports/.gitkeep
+reports/generated/
+generated/
+output/
+
+# Machine learning artifacts
+*.pkl
+*.joblib
+*.h5
+*.keras
+*.onnx
+models/checkpoints/
+
+# IoT temporary files
+*.sensorlog
+*.telemetry
+bluetooth_logs/
+
+# Streamlit secrets
+.streamlit/secrets.toml
+
+# Temporary files
+*.tmp
+*.temp
+*.bak
+*.old
+*.orig
+
+# Operating system
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Node.js generated files
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+
+# Keep important empty directories
+!data/.gitkeep
+!data/sample/
+!data/sample/.gitkeep
+!data/exports/.gitkeep
