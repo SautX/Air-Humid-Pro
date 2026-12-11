@@ -1,6 +1,6 @@
 # =============================================================================
 # AIR HUMID PRO - FULL STREAMLIT APPLICATION
-# Version: 1.1.0
+# Version: 1.2.0
 # Self-contained root app.py; optional project modules are not required.
 # Demo readings are simulated. PM2.5 AQI is an estimate, not official AQI.
 # =============================================================================
@@ -67,7 +67,7 @@ except ImportError:
 
 # 2. CONFIGURATION
 APP_NAME = "Air Humid Pro"
-APP_VERSION = "1.1.0"
+APP_VERSION = "1.2.0"
 BASE_DIR = Path(__file__).resolve().parent
 DATA_DIR = BASE_DIR / "data"
 EXPORT_DIR = BASE_DIR / "exports"
@@ -93,22 +93,36 @@ st.set_page_config(
 # 4. GRAPHICAL THEME
 st.markdown(r"""
 <style>
-.stApp{background:radial-gradient(circle at 10% 0%,rgba(53,198,244,.08),transparent 32%),linear-gradient(135deg,#08111f,#0b1728 55%,#08111f);color:#f3f7fc}
-.block-container{max-width:1600px;padding-top:1.4rem;padding-bottom:3rem}
-section[data-testid="stSidebar"]{background:#0b1728;border-right:1px solid #243a54}
-h1,h2,h3,h4{color:#f3f7fc!important}
-p,label,span{color:#d7e3f0}
-div[data-testid="stMetric"]{background:linear-gradient(145deg,#14263d,#102035);border:1px solid #243a54;border-radius:15px;padding:17px}
-div[data-testid="stMetric"] label{color:#9aaec4!important}
-div[data-testid="stMetric"] [data-testid="stMetricValue"]{color:#f3f7fc!important;font-weight:800}
-.stButton>button,.stDownloadButton>button{border-radius:10px;border:1px solid #35c6f4;background:linear-gradient(135deg,#167fa8,#176d98);color:white;font-weight:700}
-.stTabs [data-baseweb="tab"]{background:#102035;border-radius:8px 8px 0 0}
-.stTabs [aria-selected="true"]{background:#17334f!important;color:#35c6f4!important}
-div[data-testid="stDataFrame"]{border:1px solid #243a54;border-radius:12px;overflow:hidden}
-.ahp-header{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:21px 23px;background:linear-gradient(115deg,#132b45,#102035);border:1px solid #243a54;border-radius:17px;margin-bottom:20px}
-.ahp-title{color:#f3f7fc;font-size:1.7rem;font-weight:850}.ahp-subtitle{color:#9aaec4;font-size:.9rem;margin-top:5px}
-.ahp-footer{text-align:center;color:#71869d;font-size:.78rem;padding:22px 0;border-top:1px solid #243a54;margin-top:35px}
-hr{border-color:#243a54}
+:root{--ahp-bg:#07111f;--ahp-panel:#102238;--ahp-panel-2:#142b43;--ahp-line:#25445f;--ahp-cyan:#45dcff;--ahp-blue:#258bff;--ahp-text:#eef8ff;--ahp-muted:#9db4c9}
+.stApp{background:radial-gradient(ellipse at 12% 0%,rgba(31,177,230,.16),transparent 34%),radial-gradient(ellipse at 92% 14%,rgba(48,113,255,.12),transparent 30%),linear-gradient(145deg,#050d18 0%,#09182a 48%,#07111f 100%);color:var(--ahp-text)}
+.block-container{max-width:1660px;padding-top:1.25rem;padding-bottom:3rem}
+section[data-testid="stSidebar"]{background:linear-gradient(180deg,#091827 0%,#071321 100%);border-right:1px solid rgba(69,220,255,.18)}
+section[data-testid="stSidebar"]>div{padding-top:1.2rem}
+h1,h2,h3,h4{color:var(--ahp-text)!important;letter-spacing:.01em}
+p,label,span{color:#d5e6f5}
+small,.stCaption{color:var(--ahp-muted)!important}
+div[data-testid="stMetric"]{background:linear-gradient(145deg,rgba(20,48,73,.96),rgba(10,29,48,.96));border:1px solid rgba(69,220,255,.22);border-radius:17px;padding:17px;box-shadow:0 8px 28px rgba(0,0,0,.18),inset 0 1px 0 rgba(255,255,255,.035);transition:transform .2s ease,border-color .2s ease}
+div[data-testid="stMetric"]:hover{transform:translateY(-2px);border-color:rgba(69,220,255,.55)}
+div[data-testid="stMetric"] label{color:var(--ahp-muted)!important}
+div[data-testid="stMetric"] [data-testid="stMetricValue"]{color:#f4fbff!important;font-weight:850}
+.stButton>button,.stDownloadButton>button{border-radius:11px;border:1px solid rgba(69,220,255,.55);background:linear-gradient(120deg,#087da7,#155caa);color:white;font-weight:750;box-shadow:0 0 16px rgba(35,181,235,.14);transition:all .2s ease}
+.stButton>button:hover,.stDownloadButton>button:hover{border-color:#8af0ff;box-shadow:0 0 22px rgba(69,220,255,.32);transform:translateY(-1px);color:white}
+.stTabs [data-baseweb="tab"]{background:rgba(16,32,53,.86);border-radius:9px 9px 0 0}
+.stTabs [aria-selected="true"]{background:#173b5c!important;color:var(--ahp-cyan)!important}
+div[data-testid="stDataFrame"]{border:1px solid var(--ahp-line);border-radius:13px;overflow:hidden}
+.ahp-header{display:flex;justify-content:space-between;align-items:center;gap:18px;padding:23px 25px;background:linear-gradient(115deg,rgba(19,48,75,.96),rgba(10,30,51,.96));border:1px solid rgba(69,220,255,.24);border-radius:20px;margin-bottom:21px;box-shadow:0 12px 34px rgba(0,0,0,.2),0 0 26px rgba(37,139,255,.08);position:relative;overflow:hidden}
+.ahp-header:after{content:"";position:absolute;inset:auto -10% -85% 45%;height:170%;background:radial-gradient(ellipse,rgba(69,220,255,.13),transparent 62%);pointer-events:none}
+.ahp-title{color:#f3fbff;font-size:1.72rem;font-weight:900;letter-spacing:.01em}.ahp-subtitle{color:#a9c1d6;font-size:.91rem;margin-top:5px}
+.ahp-footer{text-align:center;color:#7892aa;font-size:.78rem;padding:24px 0;border-top:1px solid rgba(69,220,255,.16);margin-top:38px}
+.ahp-brand{display:flex;align-items:center;gap:12px;padding:10px 7px 18px;border-bottom:1px solid rgba(69,220,255,.2);margin-bottom:15px}
+.ahp-brand-name{font-size:1.17rem;font-weight:900;letter-spacing:.075em;color:#eafaff;text-shadow:0 0 10px rgba(69,220,255,.5),0 0 24px rgba(37,139,255,.24);line-height:1.1}
+.ahp-brand-tag{font-size:.68rem;color:#91adc4;margin-top:5px;letter-spacing:.06em}
+.ahp-logo-wrap{width:58px;height:58px;flex:0 0 58px;border-radius:18px;display:grid;place-items:center;background:radial-gradient(circle at 50% 42%,rgba(69,220,255,.25),rgba(19,87,133,.18) 55%,rgba(7,20,36,.95));border:1px solid rgba(94,231,255,.65);box-shadow:0 0 10px rgba(69,220,255,.55),0 0 28px rgba(37,139,255,.34),inset 0 0 18px rgba(69,220,255,.18);animation:ahpGlow 3.2s ease-in-out infinite}
+.ahp-logo-wrap svg{width:43px;height:43px;filter:drop-shadow(0 0 7px rgba(69,220,255,.8))}
+.ahp-live-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#42efbd;box-shadow:0 0 10px #42efbd;margin-right:7px}
+@keyframes ahpGlow{0%,100%{box-shadow:0 0 9px rgba(69,220,255,.42),0 0 23px rgba(37,139,255,.22),inset 0 0 15px rgba(69,220,255,.12)}50%{box-shadow:0 0 16px rgba(69,220,255,.78),0 0 38px rgba(37,139,255,.42),inset 0 0 22px rgba(69,220,255,.25)}}
+hr{border-color:rgba(69,220,255,.17)}
+@media(max-width:700px){.ahp-header{padding:17px;align-items:flex-start}.ahp-title{font-size:1.35rem}.ahp-brand-name{font-size:1rem}}
 </style>
 """, unsafe_allow_html=True)
 
@@ -155,6 +169,10 @@ def notify(title, message, level="info"):
     })
     st.session_state.notifications = st.session_state.notifications[:150]
     activity(f"Notification: {title}", "NOTIFICATION")
+
+
+# Backwards-compatible alias used by the extended calculation helpers.
+number = num
 
 # 6. AIR QUALITY CLASSIFICATION
 def estimate_pm25_aqi(pm25):
@@ -243,7 +261,7 @@ def initialize_state():
         "selected_page":"Overview", "city":"Kolkata", "country":"India",
         "latitude":22.5726,"longitude":88.3639,"devices":None,"history":None,
         "notifications":[],"activity":[],"auto_refresh":False,"refresh_seconds":10,
-        "backend_url":"","data_source":"Simulator","show_demo_banner":True,
+        "backend_url":os.getenv("AIRHUMID_API_URL", ""),"data_source":"Simulator","show_demo_banner":True,
         "humidity_warning":70.0,"pm25_warning":35.0,"pm10_warning":50.0,
         "aqi_warning":100,"report_title":"Air Humid Pro Report",
         "temperature_unit":"Celsius","map_zoom":11,
@@ -282,8 +300,29 @@ def save_reading(reading):
     return True,"Reading saved."
 
 # 9. UI COMPONENTS
+def logo_markup(size=58):
+    """Inline vector logo: atmospheric airflow, droplet and sensor core."""
+    return f'''<div class="ahp-logo-wrap" style="width:{size}px;height:{size}px;flex-basis:{size}px">
+    <svg viewBox="0 0 100 100" role="img" aria-label="Air Humid Pro logo" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="ahpDrop" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d9fbff"/><stop offset=".48" stop-color="#45dcff"/><stop offset="1" stop-color="#258bff"/></linearGradient>
+        <linearGradient id="ahpWave" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#258bff"/><stop offset=".55" stop-color="#45dcff"/><stop offset="1" stop-color="#a8f7ff"/></linearGradient>
+      </defs>
+      <path d="M50 10 C40 27 27 40 27 57 C27 72 37 84 50 84 C64 84 74 72 74 57 C74 40 60 25 50 10Z" fill="url(#ahpDrop)" opacity=".95"/>
+      <path d="M39 58 C42 49 47 43 53 37" fill="none" stroke="#f2feff" stroke-width="5" stroke-linecap="round" opacity=".8"/>
+      <path d="M15 43 C25 35 33 35 41 39 M59 39 C69 35 77 35 86 43" fill="none" stroke="url(#ahpWave)" stroke-width="4" stroke-linecap="round"/>
+      <path d="M11 55 C22 49 29 49 37 53 M63 53 C72 49 79 49 89 55" fill="none" stroke="url(#ahpWave)" stroke-width="3" stroke-linecap="round" opacity=".85"/>
+      <circle cx="50" cy="65" r="5" fill="#efffff" opacity=".95"/>
+    </svg></div>'''
+
 def header(title,subtitle,icon="🌫️"):
-    st.markdown(f'''<div class="ahp-header"><div><div class="ahp-title">{icon} {title}</div><div class="ahp-subtitle">{subtitle}</div></div><div style="font-size:2.5rem">{icon}</div></div>''',unsafe_allow_html=True)
+    st.markdown(
+        f'''<div class="ahp-header"><div style="display:flex;align-items:center;gap:17px;position:relative;z-index:1">
+        {logo_markup(64)}<div><div class="ahp-title">{icon} {title}</div>
+        <div class="ahp-subtitle">{subtitle}</div></div></div>
+        <div style="font-size:2.35rem;filter:drop-shadow(0 0 12px rgba(69,220,255,.55));position:relative;z-index:1">{icon}</div></div>''',
+        unsafe_allow_html=True,
+    )
 
 def section(title,caption=None):
     st.subheader(title)
@@ -650,21 +689,48 @@ def page_settings():
         if st.button("Save Alert Thresholds"): activity("Alert thresholds updated","SETTINGS"); st.success("Thresholds saved.")
     with t3:
         st.text_input("Backend base URL",key="backend_url",placeholder="http://127.0.0.1:8000")
-        st.info("API credentials belong in Streamlit secrets or environment variables, never directly in app.py or GitHub.")
-        st.code("OPENWEATHER_API_KEY=your_key_here\nAQICN_API_TOKEN=your_token_here\nGOOGLE_MAPS_API_KEY=your_key_here",language="bash")
+        st.info("Use the FastAPI base URL only. The app checks /api/gateway/health and /api/health-check automatically.")
+        st.caption("For Streamlit Community Cloud, use your deployed backend's public HTTPS URL. 127.0.0.1 points to the cloud container, not your home computer.")
+        st.code("AIRHUMID_API_URL=https://your-deployed-backend.example.com",language="bash")
+        st.warning("Keep gateway tokens and API keys in environment variables or Streamlit secrets. Never commit .env or secrets to GitHub.")
 
 # 21. BACKEND CHECK AND DIAGNOSTICS
 def page_backend():
-    header("Backend Status","Check optional FastAPI backend service.","🖥️")
-    url=st.session_state.backend_url
-    if not url: st.warning("Configure backend URL in Settings first."); return
-    if st.button("Test Backend Connection",use_container_width=True):
-        if not REQUESTS: st.error("Install requests to test backend."); return
-        try:
-            response=requests.get(url.rstrip("/")+"/health",timeout=5)
-            if response.ok: st.success("Backend responded successfully."); st.code(response.text[:500])
-            else: st.error(f"Backend returned HTTP {response.status_code}.")
-        except requests.RequestException as exc: st.error(f"Connection failed: {exc}")
+    header("Backend Status", "Check the Air Humid Pro FastAPI and hardware gateway.", "🖥️")
+    url = st.session_state.backend_url.strip().rstrip("/")
+    if not url:
+        st.warning("Configure the backend base URL in Settings → Backend first.")
+        st.code("http://127.0.0.1:8000", language="text")
+        return
+    st.caption(f"Backend base URL: {url}")
+    if st.button("Test Backend Connection", use_container_width=True):
+        if not REQUESTS:
+            st.error("The requests package is missing. Install it with: python -m pip install requests")
+            return
+        checks = [
+            ("Hardware Gateway", f"{url}/api/gateway/health"),
+            ("Application API", f"{url}/api/health-check"),
+            ("Root API", f"{url}/"),
+        ]
+        any_online = False
+        for label, endpoint in checks:
+            try:
+                response = requests.get(endpoint, timeout=6)
+                if response.ok:
+                    any_online = True
+                    st.success(f"{label}: online (HTTP {response.status_code})")
+                    try:
+                        st.json(response.json())
+                    except ValueError:
+                        st.code(response.text[:500])
+                else:
+                    st.warning(f"{label}: HTTP {response.status_code}")
+            except requests.RequestException as exc:
+                st.caption(f"{label}: {exc}")
+        if any_online:
+            st.info("Backend connectivity is working. This check verifies service health; it does not yet import database readings into the dashboard.")
+        else:
+            st.error("No configured health endpoint responded. Check that FastAPI is running and the URL is reachable from this machine.")
 
 def page_diagnostics():
     header("System Diagnostics","Inspect runtime and installed dependencies.","🧰")
@@ -688,9 +754,10 @@ def page_about():
     header("About Air Humid Pro","Smart air quality and humidity monitoring platform.","ℹ️")
     st.write("Air Humid Pro is a Python and Streamlit dashboard for displaying environmental sensor readings, monitoring particulate matter and humidity, analyzing history and exporting reports.")
     section("Main Features")
-    for feature in ["Graphical dashboard","Temperature and humidity monitoring","PM2.5 and PM10","Simplified PM2.5 AQI estimate","Device records","Location map","Health information","Historical analytics","Basic trend projection","CSV import and export","Excel and PDF reports","Notifications","Backend health check"]: st.markdown(f"- {feature}")
+    for feature in ["Graphical dashboard","Temperature and humidity monitoring","PM2.5 and PM10","Simplified PM2.5 AQI estimate","Device records","Location map","Health information","Historical analytics","Basic trend projection","CSV import and export","Excel and PDF reports","Notifications","Backend health check","Gateway health monitoring"]: st.markdown(f"- {feature}")
     section("Technology Stack")
     st.dataframe(pd.DataFrame([{"Layer":"Application","Technology":"Python, Streamlit"},{"Layer":"Data","Technology":"Pandas, NumPy"},{"Layer":"Charts","Technology":"Plotly"},{"Layer":"Maps","Technology":"Folium"},{"Layer":"Forecast","Technology":"Scikit-learn"},{"Layer":"Excel","Technology":"OpenPyXL"},{"Layer":"PDF","Technology":"ReportLab"},{"Layer":"Optional API","Technology":"FastAPI"}]),use_container_width=True,hide_index=True)
+    st.info("Hardware architecture: sensor → local gateway → FastAPI /api/gateway/readings → database. This Streamlit dashboard currently keeps its own session/CSV history; backend health checks do not automatically synchronize database readings into this page.")
     st.warning("Simulated readings are not physical measurements. Use calibrated hardware and validation before real-world monitoring.")
 
 # 23. NAVIGATION ROUTER
@@ -2061,20 +2128,14 @@ ICONS.update(MORE_PAGE_ICONS)
 # =============================================================================
 
 def render_sidebar():
-    """Render the complete navigation list including all added tools."""
+    """Render all application pages with the animated Air Humid Pro brand."""
     all_pages = list(dict.fromkeys(PAGES))
     with st.sidebar:
         st.markdown(
-            """
-            <div style="padding:12px 6px 18px 6px;border-bottom:1px solid #243a54;">
-                <div style="font-size:1.55rem;font-weight:850;color:#35c6f4;">
-                    🌫️ AIR HUMID PRO
-                </div>
-                <div style="font-size:.75rem;color:#9aaec4;margin-top:4px;">
-                    Smart Environmental Monitoring
-                </div>
-            </div>
-            """,
+            f'''<div class="ahp-brand">{logo_markup(58)}<div>
+            <div class="ahp-brand-name">AIR HUMID PRO</div>
+            <div class="ahp-brand-tag">SMART ENVIRONMENTAL MONITORING</div>
+            </div></div>''',
             unsafe_allow_html=True,
         )
         st.markdown("### Navigation")
@@ -2084,9 +2145,7 @@ def render_sidebar():
             "Open page",
             all_pages,
             index=index,
-            format_func=lambda name: (
-                f"{PAGE_ICONS.get(name, EXTRA_PAGE_ICONS.get(name, MORE_PAGE_ICONS.get(name, '•')))}  {name}"
-            ),
+            format_func=lambda name: f"{PAGE_ICONS.get(name, ICONS.get(name, '•'))}  {name}",
             key="complete_navigation",
             label_visibility="collapsed",
         )
@@ -2094,15 +2153,9 @@ def render_sidebar():
         st.divider()
         summary = device_inventory_summary()
         st.markdown("#### System Status")
-        st.caption(
-            f"🟢 Online devices: {summary['online']}/{summary['total']}"
-        )
-        st.caption(
-            f"🔔 Unread notifications: {len(unread_notifications())}"
-        )
-        st.caption(
-            f"📊 Source: {st.session_state.data_source}"
-        )
+        st.markdown(f'<span class="ahp-live-dot"></span><span style="font-size:.85rem">Online devices: {summary["online"]}/{summary["total"]}</span>', unsafe_allow_html=True)
+        st.caption(f"🔔 Unread notifications: {len(unread_notifications())}")
+        st.caption(f"📊 Data source: {st.session_state.data_source}")
         st.divider()
         st.caption(f"{APP_NAME} v{APP_VERSION}")
 
