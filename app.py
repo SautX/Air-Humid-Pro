@@ -972,6 +972,68 @@ def rolling_metric_statistics(dataframe, metric, window=5):
     return df
 
 
+def chart_line(dataframe, metric, title="Metric trend"):
+    """Render a metric time-series chart with a rolling-mean overlay."""
+    if dataframe is None or dataframe.empty or metric not in dataframe.columns:
+        st.info("Not enough data is available to draw this chart.")
+        return
+
+    plot_df = dataframe.copy()
+    plot_df[metric] = pd.to_numeric(plot_df[metric], errors="coerce")
+    plot_df = plot_df.dropna(subset=[metric])
+
+    if plot_df.empty:
+        st.info("No valid numeric readings are available for this chart.")
+        return
+
+    x_column = "timestamp" if "timestamp" in plot_df.columns else None
+    if x_column:
+        plot_df[x_column] = pd.to_datetime(plot_df[x_column], errors="coerce")
+        plot_df = plot_df.dropna(subset=[x_column]).sort_values(x_column)
+        if plot_df.empty:
+            x_column = None
+
+    if x_column is None:
+        plot_df = plot_df.reset_index(drop=True)
+        plot_df["_reading_number"] = np.arange(1, len(plot_df) + 1)
+        x_column = "_reading_number"
+
+    rolling_mean = f"{metric}_rolling_mean"
+    if rolling_mean not in plot_df.columns:
+        plot_df[rolling_mean] = plot_df[metric].rolling(
+            window=min(8, max(2, len(plot_df))), min_periods=1
+        ).mean()
+
+    if PLOTLY and px is not None:
+        fig = px.line(
+            plot_df,
+            x=x_column,
+            y=metric,
+            title=title,
+            labels={x_column: "Time" if x_column == "timestamp" else "Reading",
+                    metric: metric.replace("_", " ").title()},
+            markers=True,
+        )
+        fig.add_scatter(
+            x=plot_df[x_column],
+            y=plot_df[rolling_mean],
+            mode="lines",
+            name="Rolling mean",
+            line={"dash": "dash"},
+        )
+        fig.update_layout(
+            template="plotly_dark",
+            paper_bgcolor="rgba(0,0,0,0)",
+            plot_bgcolor="rgba(0,0,0,0)",
+            margin={"l": 10, "r": 10, "t": 55, "b": 10},
+            legend_title_text="",
+        )
+        st.plotly_chart(fig, use_container_width=True)
+    else:
+        chart_data = plot_df.set_index(x_column)[[metric, rolling_mean]]
+        st.line_chart(chart_data, use_container_width=True)
+
+
 def calculate_rate_of_change(dataframe, metric):
     """Calculate the difference between consecutive sensor readings."""
     if dataframe is None or dataframe.empty or metric not in dataframe.columns:
