@@ -1810,12 +1810,33 @@ def page_application_health():
 # 43. REPLACE ROUTING WITH THE COMPLETE PAGE SET
 # =============================================================================
 
+# Compatibility bridge: the base application uses ROUTES, PAGES and ICONS.
+# Build the extension dictionaries from those real base definitions.
+PAGE_FUNCTIONS = dict(ROUTES)
+PAGE_ICONS = dict(ICONS)
+
+# The extended pages use these descriptive aliases.
+page_header = header
+PLOTLY_AVAILABLE = PLOTLY
+FOLIUM_AVAILABLE = FOLIUM
+OPENPYXL_AVAILABLE = OPENPYXL
+REPORTLAB_AVAILABLE = REPORTLAB
+REQUESTS_AVAILABLE = REQUESTS
+SKLEARN_AVAILABLE = SKLEARN
+
 PAGE_FUNCTIONS.update(EXTRA_PAGE_FUNCTIONS)
 PAGE_FUNCTIONS["Application Health"] = page_application_health
 PAGES.extend(EXTRA_PAGES)
 PAGES.append("Application Health")
 PAGE_ICONS.update(EXTRA_PAGE_ICONS)
 PAGE_ICONS["Application Health"] = "💠"
+
+# IMPORTANT: main() dispatches through ROUTES, so update ROUTES as well.
+ROUTES.update(EXTRA_PAGE_FUNCTIONS)
+ROUTES["Application Health"] = page_application_health
+
+# Keep the original icon mapping synchronized with the extended sidebar.
+ICONS.update(PAGE_ICONS)
 
 
 # =============================================================================
@@ -2031,6 +2052,8 @@ MORE_PAGE_ICONS = {
 PAGE_FUNCTIONS.update(MORE_PAGE_FUNCTIONS)
 PAGES.extend(MORE_PAGES)
 PAGE_ICONS.update(MORE_PAGE_ICONS)
+ROUTES.update(MORE_PAGE_FUNCTIONS)
+ICONS.update(MORE_PAGE_ICONS)
 
 
 # =============================================================================
